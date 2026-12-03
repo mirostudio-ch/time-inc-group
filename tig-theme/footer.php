@@ -12,9 +12,7 @@ $imprint_page = get_page_by_path('imprint');
     <div class="footer__content">
       <p class="footer__copyright"><?php echo esc_html($copyright); ?></p>
       <div class="footer__center">
-        <a href="https://mirostudio.ch" target="_blank" rel="noopener noreferrer" class="footer__credit">
-          Design & Development by <span class="footer__credit-name">Mirostudio</span>
-        </a>
+        <span class="footer__credit">Webdesign by <a href="https://mirostudio.ch" target="_blank" rel="noopener noreferrer" class="footer__credit-name">Mirostudio</a></span>
       </div>
       <div class="footer__links">
         <?php if ($terms_page) : ?>

@@ -1513,3 +1513,205 @@ a:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* --- REFERENCE ARTICLE (INNER PAGE) --- */
+.reference-article {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--space-xl) 0;
+}
+
+/* Hero portrait figure */
+.reference-article__hero-wrap {
+  margin: 0 0 var(--space-xl);
+  padding: 0;
+  border: 0;
+}
+
+.reference-article__hero {
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  display: block;
+  filter: grayscale(15%) contrast(1.05);
+}
+
+.reference-article__hero-caption {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: var(--space-sm) 0 var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-xl);
+}
+
+/* Article body */
+.reference-article__body {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.reference-article__heading {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--color-gold);
+  margin-bottom: var(--space-lg);
+  margin-top: var(--space-xl);
+  line-height: 1.3;
+}
+
+.reference-article__heading:first-child {
+  margin-top: 0;
+}
+
+.reference-article__text {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-md);
+}
+
+.reference-article__list {
+  list-style: none;
+  margin-bottom: var(--space-lg);
+  padding-left: var(--space-md);
+  border-left: 2px solid var(--color-gold-dim);
+}
+
+.reference-article__list li {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-xs);
+  position: relative;
+  padding-left: var(--space-sm);
+}
+
+.reference-article__list li::before {
+  content: '—';
+  position: absolute;
+  left: calc(-1 * var(--space-md) - 0.25rem);
+  color: var(--color-gold);
+  font-size: 0.9rem;
+}
+
+/* Inline image wrap (single image) */
+.reference-article__image-wrap {
+  margin: var(--space-xl) 0;
+}
+
+.reference-article__image-wrap figure {
+  margin: 0;
+}
+
+.reference-article__image-wrap figcaption {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: var(--space-xs) 0;
+  letter-spacing: 0.1em;
+}
+
+.reference-article__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--color-border);
+}
+
+/* 2-column image grid */
+.reference-article__image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin: var(--space-xl) 0;
+}
+
+/* 3-column image grid modifier */
+.reference-article__image-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.reference-article__image-grid figure {
+  margin: 0;
+}
+
+.reference-article__image-grid img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--color-border);
+}
+
+.reference-article__image-grid figcaption {
+  font-size: 0.73rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: var(--space-xs) 0;
+  letter-spacing: 0.09em;
+}
+
+/* PDF embed */
+.reference-article__pdf-wrap {
+  margin: var(--space-xl) 0;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.reference-article__pdf-label {
+  font-size: 0.73rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  margin: 0;
+}
+
+.reference-article__pdf {
+  display: block;
+  width: 100%;
+  border: none;
+  background: #1a1a1a;
+}
+
+.reference-article__pdf-fallback {
+  padding: var(--space-sm) var(--space-md);
+  margin: 0;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 0.78rem;
+}
+
+.reference-article__pdf-link {
+  color: var(--color-gold);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: opacity 0.2s;
+}
+
+.reference-article__pdf-link:hover {
+  opacity: 0.75;
+}
+
+@media (max-width: 700px) {
+  .reference-article__image-grid,
+  .reference-article__image-grid--3 {
+    grid-template-columns: 1fr;
+  }
+
+  .reference-article__hero {
+    height: 280px;
+    object-position: top center;
+  }
+
+  .reference-article__pdf {
+    height: 400px;
+  }
+}

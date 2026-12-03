@@ -176,11 +176,23 @@ $contact_banner = tig_get('contact_banner_image') ?: tig_img('dubai-media-city.w
       </div>
 
       <div class="references__grid">
-        <?php for ($i = 1; $i <= 4; $i++) : ?>
-        <div class="references__item reveal reveal-delay-<?php echo $i; ?>">
-          <div class="references__item-brand"><?php echo esc_html(tig_get("ref_{$i}_brand")); ?></div>
-          <div class="references__item-desc"><?php echo esc_html(tig_get("ref_{$i}_desc")); ?></div>
-        </div>
+        <?php 
+        $ref_slugs = ['urban-jurgensen', 'chopard-luc', 'francois-paul-journe', 'omega', 'nicolas-hayek', 'roger-dubuis', 'davidoff'];
+        $ref_labels = [
+          1 => ['brand' => tig_get('ref_1_brand'), 'desc' => tig_get('ref_1_desc')],
+          2 => ['brand' => tig_get('ref_2_brand'), 'desc' => tig_get('ref_2_desc')],
+          3 => ['brand' => tig_get('ref_3_brand'), 'desc' => tig_get('ref_3_desc')],
+          4 => ['brand' => tig_get('ref_4_brand'), 'desc' => tig_get('ref_4_desc')],
+          5 => ['brand' => 'Nicolas G. Hayek', 'desc' => 'Swatch Group — Advisor'],
+          6 => ['brand' => 'Roger Dubuis', 'desc' => 'Watch Brand — Co-Founder'],
+          7 => ['brand' => 'Davidoff', 'desc' => 'Cigars — Luxury Brand Consultant'],
+        ];
+        for ($i = 1; $i <= 7; $i++) : 
+        ?>
+        <a href="<?php echo esc_url(home_url('/' . $ref_slugs[$i - 1])); ?>" class="references__item reveal reveal-delay-<?php echo $i; ?>" style="text-decoration: none; display: block;">
+          <div class="references__item-brand"><?php echo esc_html($ref_labels[$i]['brand']); ?></div>
+          <div class="references__item-desc"><?php echo esc_html($ref_labels[$i]['desc']); ?></div>
+        </a>
         <?php endfor; ?>
       </div>
     </div>
